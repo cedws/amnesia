@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/hashicorp/vault/shamir"
+	"github.com/cedws/amnesia/pkg/amnesia/internal/shamir"
 )
 
 // encryptShare encrypts a share of the DEK with AES-CTR

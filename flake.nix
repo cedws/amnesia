@@ -24,7 +24,7 @@
           version = "0.0.0";
           src = ./.;
           subPackages = [ "." ];
-          vendorHash = "sha256-NtlzzFUixjBLOUckV0CcD+p21SJo0QrOouhvDzs9HN4=";
+          vendorHash = "sha256-aQNkytYkzWRsVAHr3FNi0GCxhKYaInhbSzDw3l/JK6g=";
           env = {
             CGO_ENABLED = "0";
           };

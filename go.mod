@@ -2,6 +2,8 @@ module github.com/cedws/amnesia
 
 go 1.25.1
 
+toolchain go1.27.5
+
 require (
 	filippo.io/age v1.4.0
 	github.com/alecthomas/kong v1.12.0

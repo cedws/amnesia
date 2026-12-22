@@ -16,7 +16,7 @@
       system:
       let
         pkgs = import nixpkgs { inherit system; };
-        buildGoModule = if pkgs ? buildGo125Module then pkgs.buildGo125Module else pkgs.buildGo124Module;
+        buildGoModule = pkgs.buildGo126Module;
       in
       {
         packages.amnesia = buildGoModule {

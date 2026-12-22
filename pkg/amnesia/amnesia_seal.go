@@ -76,6 +76,12 @@ func ResealWithKey(sealed, secret, key []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	// Incorrect answers yield an incorrect key rather than an error, so check
+	// the key decrypts the existing secret before replacing it
+	if _, err := UnsealWithKey(sealed, key); err != nil {
+		return nil, err
+	}
 	sealedSecret.Encrypted = encryptData(secret, key)
 
 	return Encode(sealedSecret)

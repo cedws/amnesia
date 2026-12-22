@@ -87,3 +87,16 @@ func TestUnseal(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, testData, unsealed)
 }
+
+func TestResealWithIncorrectKey(t *testing.T) {
+	q := NewQuestions()
+	q.Set(0, Question{Question: "What's your favourite animal?", Answer: "cat"})
+	q.Set(1, Question{Question: "What's your favourite food?", Answer: "pizza"})
+
+	sealed, err := Seal(testData, q, 2)
+	assert.NoError(t, err)
+
+	resealed, err := ResealWithKey(sealed, []byte("new"), make([]byte, 32))
+	assert.Error(t, err)
+	assert.Nil(t, resealed)
+}

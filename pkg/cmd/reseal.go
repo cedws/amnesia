@@ -8,11 +8,10 @@ import (
 
 	"github.com/alecthomas/kong"
 	"github.com/cedws/amnesia/pkg/amnesia/interactive"
-	"github.com/charmbracelet/x/term"
 )
 
 type resealCmd struct {
-	File       string `help:"File to reseal secret from." short:"f"`
+	File       string `help:"File to reseal secret from." required:"true" short:"f"`
 	OutputFile string `help:"File to write resealed secret to." short:"o"`
 }
 
@@ -30,9 +29,6 @@ Examples:
 func (r *resealCmd) AfterApply() error {
 	if !haveStdin() {
 		return fmt.Errorf("no data passed to stdin")
-	}
-	if term.IsTerminal(uintptr(os.Stdin.Fd())) && r.File == "" {
-		return fmt.Errorf("file is required when not reading from stdin")
 	}
 
 	return nil

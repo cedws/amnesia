@@ -2,7 +2,9 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"time"
 
@@ -37,6 +39,16 @@ func (s *ageKeygenCmd) interactiveOpts() []interactive.Option {
 }
 
 func (s *ageKeygenCmd) Run(ctx *kong.Context) error {
+	// Checked before prompting so that answers aren't entered for nothing
+	if s.OutputFile != "" {
+		if _, err := os.Lstat(s.OutputFile); !errors.Is(err, fs.ErrNotExist) {
+			if err != nil {
+				return err
+			}
+			return fmt.Errorf("output file %s already exists", s.OutputFile)
+		}
+	}
+
 	identity, err := ageplugin.GenerateIdentity(context.Background(), s.interactiveOpts()...)
 	if err != nil {
 		return err
@@ -46,7 +58,7 @@ func (s *ageKeygenCmd) Run(ctx *kong.Context) error {
 		time.Now().Format(time.RFC3339), identity.Recipient(), identity.Identity())
 
 	if s.OutputFile != "" {
-		if err := os.WriteFile(s.OutputFile, []byte(contents), 0600); err != nil {
+		if err := createFile(s.OutputFile, []byte(contents)); err != nil {
 			return err
 		}
 

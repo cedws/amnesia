@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"os/signal"
+	"runtime"
 	"syscall"
 
 	"github.com/alecthomas/kong"
@@ -66,6 +67,13 @@ func (o *openCmd) Run(ctx *kong.Context) error {
 	fmt.Println("Awaiting ^C to reseal...")
 	<-signalCh
 
+	// Windows can't replace a file which is still open
+	if runtime.GOOS == "windows" {
+		if err := lock.Close(); err != nil {
+			return err
+		}
+	}
+
 	if err := o.reseal(sealed, key); err != nil {
 		return fmt.Errorf("failed to reseal, your edits are unencrypted in %s: %w", o.SecretFile, err)
 	}
@@ -111,9 +119,5 @@ func (o *openCmd) reseal(sealed, key []byte) error {
 		return err
 	}
 
-	if err := os.WriteFile(o.File, newSealed, 0600); err != nil {
-		return err
-	}
-
-	return nil
+	return writeFile(o.File, newSealed)
 }

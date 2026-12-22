@@ -56,7 +56,7 @@ func (s *sealCmd) Run(ctx *kong.Context) error {
 	}
 
 	if s.OutputFile != "" {
-		if err := os.WriteFile(s.OutputFile, sealed, 0600); err != nil {
+		if err := writeFile(s.OutputFile, sealed); err != nil {
 			return err
 		}
 

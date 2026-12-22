@@ -51,7 +51,7 @@ func (r *resealCmd) Run(ctx *kong.Context) error {
 	}
 
 	if r.OutputFile != "" {
-		if err := os.WriteFile(r.OutputFile, resealed, 0600); err != nil {
+		if err := writeFile(r.OutputFile, resealed); err != nil {
 			return err
 		}
 

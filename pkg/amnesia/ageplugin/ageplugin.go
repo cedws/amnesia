@@ -47,7 +47,7 @@ func (i identityPlugin) unwrap(stanzas []*age.Stanza) ([]byte, error) {
 	answers := amnesia.NewAnswers()
 
 	for _, share := range sealedSecret.Shares {
-		s := fmt.Sprintf("amnesia: Enter answer to question\n%s:", share.Question)
+		s := fmt.Sprintf("amnesia: Enter answer to question: %s", share.Question)
 		answer, err := i.plugin.RequestValue(s, false)
 		if err != nil {
 			return nil, err

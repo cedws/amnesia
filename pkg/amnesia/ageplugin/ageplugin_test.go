@@ -68,3 +68,9 @@ func TestSupported(t *testing.T) {
 	assert.True(t, supported([]*age.Stanza{{Type: "ssh-ed25519"}, {Type: "X25519"}}))
 	assert.False(t, supported([]*age.Stanza{{Type: "scrypt"}}))
 }
+
+func TestFormatPrompt(t *testing.T) {
+	assert.Equal(t, "amnesia (1/2): First pet:", formatPrompt(1, 2, "First pet"))
+	assert.Equal(t, "amnesia (2/2): First pet?", formatPrompt(2, 2, " First\npet? "))
+	assert.Equal(t, "amnesia (1/3, blank to skip): First pet?", formatPrompt(1, 3, "First pet?"))
+}

@@ -47,9 +47,9 @@ func (i identityPlugin) unwrap(stanzas []*age.Stanza) ([]byte, error) {
 
 	answers := amnesia.NewAnswers()
 
-	for _, share := range sealedSecret.Shares {
-		s := fmt.Sprintf("amnesia: Enter answer to question: %s", share.Question)
-		answer, err := i.plugin.RequestValue(s, false)
+	for n, share := range sealedSecret.Shares {
+		s := formatPrompt(n+1, len(sealedSecret.Shares), share.Question)
+		answer, err := i.plugin.RequestValue(s, true)
 		if err != nil {
 			return nil, err
 		}
@@ -63,6 +63,24 @@ func (i identityPlugin) unwrap(stanzas []*age.Stanza) ([]byte, error) {
 	}
 
 	return identity.Unwrap(stanzas)
+}
+
+// formatPrompt formats a question as a single line, as age can't display
+// prompts containing newlines or escape sequences. age appends a space.
+func formatPrompt(n, total int, question string) string {
+	question = strings.Join(strings.Fields(question), " ")
+	if !strings.HasSuffix(question, "?") && !strings.HasSuffix(question, ":") {
+		question += ":"
+	}
+
+	// The threshold isn't stored, but it's at least MinQuestions, so with no
+	// more questions than that every answer is required.
+	hint := ""
+	if total > amnesia.MinQuestions {
+		hint = ", blank to skip"
+	}
+
+	return fmt.Sprintf("amnesia (%d/%d%s): %s", n, total, hint, question)
 }
 
 func unsealIdentity(sealed []byte, answers amnesia.Answers) (age.Identity, error) {

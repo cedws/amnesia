@@ -16,7 +16,7 @@
       system:
       let
         pkgs = import nixpkgs { inherit system; };
-        buildGoModule = if pkgs ? buildGo125Module then pkgs.buildGo125Module else pkgs.buildGo124Module;
+        buildGoModule = pkgs.buildGo126Module;
       in
       {
         packages.amnesia = buildGoModule {
@@ -24,7 +24,7 @@
           version = "0.0.0";
           src = ./.;
           subPackages = [ "." ];
-          vendorHash = "sha256-QgnkvL+GVRM5vnzgVk+C3PJW4onNt3p0yeaH+pdtfvA=";
+          vendorHash = "sha256-aQNkytYkzWRsVAHr3FNi0GCxhKYaInhbSzDw3l/JK6g=";
           env = {
             CGO_ENABLED = "0";
           };

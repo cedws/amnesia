@@ -5,7 +5,7 @@ import (
 	"crypto/cipher"
 	"fmt"
 
-	"github.com/hashicorp/vault/shamir"
+	"github.com/cedws/amnesia/pkg/amnesia/internal/shamir"
 )
 
 // decryptShare decrypts a share of the DEK with AES-CTR

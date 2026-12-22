@@ -48,7 +48,7 @@ func (u *unsealCmd) Run(ctx *kong.Context) error {
 	}
 
 	if u.OutputFile != "" {
-		if err := os.WriteFile(u.OutputFile, unsealed, 0600); err != nil {
+		if err := writeFile(u.OutputFile, unsealed); err != nil {
 			return err
 		}
 
@@ -63,14 +63,9 @@ func (u *unsealCmd) Run(ctx *kong.Context) error {
 }
 
 func readInput(cmd *unsealCmd) ([]byte, error) {
-	if !haveStdin() {
+	if cmd.File != "" {
 		return os.ReadFile(cmd.File)
 	}
 
-	buf, err := io.ReadAll(os.Stdin)
-	if err != nil {
-		return nil, err
-	}
-
-	return buf, nil
+	return io.ReadAll(os.Stdin)
 }

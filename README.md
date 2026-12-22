@@ -74,7 +74,7 @@ echo "new-master-password" | amnesia reseal -f sealed.json -o resealed.json
 
 ### Opening a secret for editing
 
-Opens a sealed secret to a file for editing. Press Ctrl+C to reseal the modified contents. The secret file is deleted on exit.
+Opens a sealed secret to a file for editing. Press Ctrl+C to reseal the modified contents. The secret file is deleted on exit, unless resealing fails.
 
 ```bash
 amnesia open -f sealed.json -o secret.txt

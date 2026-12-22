@@ -3,6 +3,7 @@ package ageplugin
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 
 	"filippo.io/age"
@@ -83,7 +84,19 @@ func parseIdentity(s string) (age.Identity, error) {
 	return age.ParseX25519Identity(s)
 }
 
+// supported reports whether any stanza is of a type that a sealed identity
+// could unwrap. The identity's own type isn't known until it's unsealed.
+func supported(stanzas []*age.Stanza) bool {
+	return slices.ContainsFunc(stanzas, func(s *age.Stanza) bool {
+		return s.Type == "mlkem768x25519" || s.Type == "X25519"
+	})
+}
+
 func (i identityPlugin) Unwrap(stanzas []*age.Stanza) ([]byte, error) {
+	if !supported(stanzas) {
+		return nil, age.ErrIncorrectIdentity
+	}
+
 	identityKey, err := i.unwrap(stanzas)
 	if err != nil {
 		i.plugin.DisplayMessage(err.Error())

@@ -62,3 +62,9 @@ func TestUnsealIdentity(t *testing.T) {
 		})
 	}
 }
+
+func TestSupported(t *testing.T) {
+	assert.True(t, supported([]*age.Stanza{{Type: "mlkem768x25519"}}))
+	assert.True(t, supported([]*age.Stanza{{Type: "ssh-ed25519"}, {Type: "X25519"}}))
+	assert.False(t, supported([]*age.Stanza{{Type: "scrypt"}}))
+}
